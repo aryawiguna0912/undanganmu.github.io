@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan - Arya & Novi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, rgba(255,192,203,0.4), rgba(221,160,221,0.4)), url('https://png.pngtree.com/background/20210711/original/pngtree-red-dreamy-romantic-valentine-s-day-theme-background-material-picture-image_1117820.jpg') no-repeat center center/cover;
+    }
+
+    header {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      transition: transform 0.3s ease;
+    }
+    header h1:hover { transform: scale(1.05); }
+
+    header p { font-size: 1.2rem; }
+
+    .carousel {
+      width: 90%; max-width: 800px; margin: 40px auto; position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .carousel img {width:100%; display:none; object-fit:cover; height:450px; transition:transform 0.5s ease;}
+    .carousel img.active {display:block;}
+    .carousel img:hover {transform: scale(1.05);}
+
+    section {padding: 60px 20px; max-width: 900px; margin: auto; text-align: center; background: rgba(255,255,255,0.85); border-radius: 15px; margin-bottom: 30px; opacity:0; transform: translateY(50px); transition: all 1s ease;}
+    section.show {opacity:1; transform: translateY(0);}
+    section h2 {margin-bottom: 20px;}
+
+    .ayat .arab {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #444;
+      margin-bottom: 15px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 1.5s ease;
+    }
+    .ayat .arti {
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1.5s ease;
+    }
+    .ayat.show .arab { opacity:1; transform: scale(1); }
+    .ayat.show .arti { opacity:1; transform: translateY(0); }
+
+    .countdown {display:flex; justify-content:center; gap:15px; margin-top:20px; flex-wrap:wrap;}
+    .countdown div {background:#f8f8f8; padding:10px; border-radius:10px; min-width:70px; transition: transform 0.3s ease;}
+    .countdown div:hover {transform: scale(1.1);}
+    .countdown span {display:block; font-size:1.2rem; font-weight:bold;}
+
+    .rekening-box {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      max-width: 400px; margin: auto;
+      transition: transform 0.3s ease;
+    }
+    .rekening-box:hover {transform: scale(1.05);}
+    .rekening-box img {width: 50px;}
+    .rekening-box button {margin-left: auto; border: none; background: #ff6f61; color: #fff; padding: 8px 12px; border-radius: 5px; cursor: pointer; transition: background 0.3s ease;}
+    .rekening-box button:hover {background: #e85b50;}
+
+    footer {padding: 30px; background:#333; color:#fff; text-align:center; margin-top:40px; position:relative;}
+    footer small {display:block; margin-top:10px; font-size:0.8rem; color:#bbb;}
+    .music-control {position:fixed; bottom:20px; right:20px; background:#fff; border-radius:50%; box-shadow:0 2px 5px rgba(0,0,0,.3); padding:15px; cursor:pointer;}
+
+    /* Modal Center */
+    .modal-dialog { display: flex; align-items: center; min-height: calc(100% - 1rem); }
+
+    /* Falling Flowers */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 20px;
+      color: pink;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% {transform: translateY(0) rotate(0deg); opacity: 1;}
+      100% {transform: translateY(110vh) rotate(360deg); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Arya Wiguna, S.Kom. <br> & <br> Novi Sulistiani, S.Kom.</h2>
+    <p>20 April 2026</p>
+  </header>
+
+  <div class="carousel">
+    <img src="foto/foto kita1.jpg" class="active" alt="Foto 1">
+    <img src="foto/foto kita2.jpg" alt="Foto 2">
+    <img src="foto/foto kita3.jpg" alt="Foto 3">
+  </div>
+
+  <section>
+    <div class="ayat" id="ayatBox">
+      <div class="arab">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَزْوَاجًا لِّتَسْكُنُوٓا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+      <p class="arti">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...” (QS. Ar-Rum: 21)</p>
+    </div>
+    <h2>Acara Pernikahan</h2>
+    <p>Akad: 20 Desember 2025, 08.00 WIB</p>
+    <p>Resepsi: 20 Desember 2025, 11.00 WIB</p>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <section>
+    <h2>Nomor Rekening</h2>
+    <div class="rekening-box">
+      <img src="https://w7.pngwing.com/pngs/439/412/png-transparent-bank-indonesia-mandiri-banks-in-indonesia-logo-badge-icon-thumbnail.png" alt="Mandiri">
+      <div>
+        <strong>1730011214161</strong><br>
+        A/N Arya Wiguna
+      </div>
+      <button id="copyBtn">Salin</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>RSVP</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rsvpModal">Isi RSVP</button>
+    <button class="btn btn-secondary" id="lihatRSVP">Lihat RSVP</button>
+    <button class="btn btn-danger d-none" id="tutupRSVP">Tutup RSVP</button>
+    <div id="rsvpList" class="mt-3 text-start"></div>
+  </section>
+
+  <section>
+    <h2>Lokasi Acara</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3954.3569906559565!2d108.59180407432012!3d-7.644705675621631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zN8KwMzgnNDEuMCJTIDEwOMKwMzUnMzkuOCJF!5e0!3m2!1sid!2sid!4v1759283712784!5m2!1sid!2sid" width="100%" height="300" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+<section>
+    <h2>Ajakan & Doa</h2>
+    <p>
+      Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i serta sahabat tercinta  
+      untuk hadir dan memberikan doa restu pada acara pernikahan kami.
+    </p>
+    <p>
+      Kehadiran dan doa restu dari teman-teman dan saudara sekalian merupakan hadiah terindah  
+      bagi kami dalam mengawali lembaran baru kehidupan rumah tangga.
+    </p>
+  </section>
+
+  <footer>
+    <p>Terima kasih atas doa & restunya</p>
+    <small>© 2025 BangApoy ❤ oleh <b>UndanganDigitalmu.apoy.id</b></small>
+  </footer>
+
+  <!-- Modal RSVP -->
+  <div class="modal fade" id="rsvpModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Form RSVP</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="rsvpForm">
+            <div class="mb-3">
+              <label for="nama" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="nama" required>
+            </div>
+            <div class="mb-3">
+              <label for="status" class="form-label">Kehadiran</label>
+              <select class="form-select" id="status" required>
+                <option value="">-- Pilih --</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="pesan" class="form-label">Pesan</label>
+              <textarea class="form-control" id="pesan" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Kirim</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="music-control" id="musicBtn"><i class="fa fa-music"></i></div>
+  <audio id="bgMusic" loop>
+    <!-- https://www.bensound.com/bensound-music/bensound-romantic.mp3 -->
+    <source src="musik/Ari Lasso - Cinta Terakhir  Lirik HQ.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // Carousel
+    let carouselIndex = 0;
+    const slides = document.querySelectorAll('.carousel img');
+    function showSlides(){
+      slides.forEach((img)=> img.classList.remove('active'));
+      slides[carouselIndex].classList.add('active');
+      carouselIndex = (carouselIndex+1) % slides.length;
+    }
+    setInterval(showSlides, 4000);
+
+    // Countdown
+    const targetDate = new Date("Dec 20, 2025 08:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+    setInterval(()=>{
+      let now = new Date().getTime();
+      let diff = targetDate - now;
+      if(diff<0){countdown.innerHTML="Acara sudah dimulai"; return;}
+      let d=Math.floor(diff/(1000*60*60*24));
+      let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+      let m=Math.floor((diff%(1000*60*60))/(1000*60));
+      let s=Math.floor((diff%(1000*60))/1000);
+      countdown.innerHTML = `
+        <div><span>${d}</span>Hari</div>
+        <div><span>${h}</span>Jam</div>
+        <div><span>${m}</span>Menit</div>
+        <div><span>${s}</span>Detik</div>`;
+    },1000);
+
+    // Musik Control
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    btn.addEventListener("click",()=>{
+      if(music.paused){music.play(); btn.innerHTML='<i class="fa fa-pause"></i>'}
+      else{music.pause(); btn.innerHTML='<i class="fa fa-music"></i>'}
+    });
+
+    // Salin Rekening
+    document.getElementById("copyBtn").addEventListener("click",()=>{
+      navigator.clipboard.writeText("1730011214161").then(()=>{
+        Swal.fire({
+          toast: true,
+          position: 'bottom-end',
+          icon: 'success',
+          title: 'Nomor rekening berhasil disalin!',
+          showConfirmButton: false,
+          timer: 2000
+        });
+      });
+    });
+
+    // RSVP LocalStorage
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpList = document.getElementById('rsvpList');
+    const btnLihat = document.getElementById('lihatRSVP');
+    const btnTutup = document.getElementById('tutupRSVP');
+
+    btnLihat.addEventListener('click', ()=>{
+      loadRSVP();
+      rsvpList.style.display="block";
+      btnLihat.classList.add("d-none");
+      btnTutup.classList.remove("d-none");
+    });
+
+    btnTutup.addEventListener('click', ()=>{
+      rsvpList.style.display="none";
+      btnLihat.classList.remove("d-none");
+      btnTutup.classList.add("d-none");
+    });
+
+    function loadRSVP(){
+      rsvpList.innerHTML="";
+      const data = JSON.parse(localStorage.getItem('rsvpData')) || [];
+      if(data.length === 0){
+        rsvpList.innerHTML = "<p>Belum ada RSVP.</p>";
+        return;
+      }
+      data.forEach(item=>{
+        const div = document.createElement('div');
+        div.className = "alert alert-light";
+        div.innerHTML = `<strong>${item.nama}</strong> - ${item.status}<br><em>${item.pesan}</em>`;
+        rsvpList.appendChild(div);
+      });
+    }
+
+    rsvpForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const status = document.getElementById('status').value;
+      const pesan = document.getElementById('pesan').value;
+      let data = JSON.parse(localStorage.getItem('rsvpData')) || [];
+      data.push({nama, status, pesan});
+      localStorage.setItem('rsvpData', JSON.stringify(data));
+      rsvpForm.reset();
+      var modal = bootstrap.Modal.getInstance(document.getElementById('rsvpModal'));
+      modal.hide();
+      Swal.fire({
+        toast: true,
+        position: 'bottom-end',
+        icon: 'success',
+        title: 'RSVP berhasil dikirim!',
+        showConfirmButton: false,
+        timer: 2000
+      });
+    });
+
+    // Scroll Animation
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          if(entry.target.querySelector('.ayat')){
+            entry.target.querySelector('.ayat').classList.add('show');
+          }
+        }
+      });
+    }, {threshold:0.2});
+    sections.forEach(sec=> observer.observe(sec));
+
+    // Falling Flowers
+    function createFlower(){
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.innerHTML = '🌸';
+      flower.style.left = Math.random()*100 + 'vw';
+      flower.style.animationDuration = 3 + Math.random()*5 + 's';
+      document.body.appendChild(flower);
+      setTimeout(()=>{flower.remove();}, 8000);
+    }
+    setInterval(createFlower, 800);
+  </script>
+</body>
+</html>
